@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast - Premium Glassmorphism App</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-container"></div>
+    <div class="overlay"></div>
+
+    <main class="app-container">
+        <!-- Title Header -->
+        <header class="app-header">
+            <h1 class="app-title">Global Weather Hub</h1>
+        </header>
+
+        <!-- Search Controls -->
+        <section class="search-section">
+            <form id="search-form" class="search-form" onsubmit="event.preventDefault();">
+                <div class="input-wrapper">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="text" id="city-input" placeholder="Search for a city..." autocomplete="off" required />
+                </div>
+                <button type="submit" class="btn btn-search" id="search-btn" aria-label="Search city">
+                    <span>Search</span>
+                </button>
+                <button type="button" class="btn btn-location" id="location-btn" aria-label="Use current location">
+                    <i data-lucide="compass" class="btn-icon"></i>
+                    <span>Use My Location</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- Notification / Error Message -->
+        <div id="error-banner" class="error-banner hidden">
+            <i data-lucide="alert-triangle" class="error-icon"></i>
+            <span id="error-message">City not found. Please check spelling!</span>
+            <button id="close-error" class="close-error" aria-label="Close error message">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <!-- Main Dashboard View -->
+        <div class="dashboard-grid">
+
+            <!-- Loading Indicator -->
+            <div id="loading-spinner" class="spinner-container hidden">
+                <div class="spinner"></div>
+                <p>Fetching weather data...</p>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div id="weather-content" class="weather-content">
+                <!-- Left Section: Current Weather details -->
+                <div class="current-weather-wrapper">
+                    <!-- Main Card -->
+                    <div class="glass-card main-weather-card">
+                        <div class="card-header">
+                            <div class="location-details">
+                                <h2 id="city-name" class="city-title">London</h2>
+                                <span id="country-code" class="country-badge">GB</span>
+                            </div>
+                            <span id="current-date" class="date-label">Thursday, June 4</span>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="weather-temp-block">
+                                <div class="temp-wrapper">
+                                    <span id="current-temp" class="temp-value">22</span><span
+                                        class="temp-unit">°C</span>
+                                </div>
+                                <div class="condition-wrapper">
+                                    <img id="weather-main-icon" class="weather-large-icon"
+                                        src="https://openweathermap.org/img/wn/10d@4x.png"
+                                        alt="Weather condition icon" />
+                                    <div class="condition-text">
+                                        <p id="weather-condition" class="condition-main">Moderate Rain</p>
+                                        <p id="weather-desc" class="condition-sub">light rain showers in the area</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grid Card: Weather Details -->
+                    <div class="glass-card weather-details-card">
+                        <h3 class="card-subtitle">Weather Details</h3>
+                        <div class="details-grid">
+                            <!-- Detail Item: Feels Like -->
+                            <div class="detail-item">
+                                <div class="detail-icon-box">
+                                    <i data-lucide="thermometer"></i>
+                                </div>
+                                <div class="detail-info">
+                                    <span class="detail-label">Feels Like</span>
+                                    <span id="feels-like" class="detail-value">24°C</span>
+                                </div>
+                            </div>
+                            <!-- Detail Item: Humidity -->
+                            <div class="detail-item">
+                                <div class="detail-icon-box">
+                                    <i data-lucide="droplet"></i>
+                                </div>
+                                <div class="detail-info">
+                                    <span class="detail-label">Humidity</span>
+                                    <span id="humidity" class="detail-value">64%</span>
+                                </div>
+                            </div>
+                            <!-- Detail Item: Wind Speed -->
+                            <div class="detail-item">
+                                <div class="detail-icon-box">
+                                    <i data-lucide="wind"></i>
+                                </div>
+                                <div class="detail-info">
+                                    <span class="detail-label">Wind Speed</span>
+                                    <span id="wind-speed" class="detail-value">12 km/h</span>
+                                </div>
+                            </div>
+                            <!-- Detail Item: Pressure -->
+                            <div class="detail-item">
+                                <div class="detail-icon-box">
+                                    <i data-lucide="gauge"></i>
+                                </div>
+                                <div class="detail-info">
+                                    <span class="detail-label">Pressure</span>
+                                    <span id="pressure" class="detail-value">1013 hPa</span>
+                                </div>
+                            </div>
+                            <!-- Detail Item: Visibility -->
+                            <div class="detail-item">
+                                <div class="detail-icon-box">
+                                    <i data-lucide="eye"></i>
+                                </div>
+                                <div class="detail-info">
+                                    <span class="detail-label">Visibility</span>
+                                    <span id="visibility" class="detail-value">10 km</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Section: 5-Day Forecast -->
+                <div class="glass-card forecast-card">
+                    <h3 class="card-subtitle">5-Day Forecast</h3>
+                    <div id="forecast-container" class="forecast-container">
+                        <!-- Forecast items will be dynamically injected here -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer-credit">
+        <p>Powered by OpenWeather API &bull; Crafted with Glassmorphism</p>
+    </footer>
+
+    <!-- Script File -->
+    <script src="script.js"></script>
+</body>
+
+</html>
